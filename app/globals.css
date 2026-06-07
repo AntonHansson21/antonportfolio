@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Nav scrolled backdrop — overridden per theme below */
+:root {
+  --nav-bg-scrolled: rgba(240, 235, 225, 0.92);
+}
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-bg: #f0ebe1;
+  --color-surface: #e7e1d6;
+  --color-border: #d3cbbf;
+  --color-text: #1a1816;
+  --color-muted: #7a7063;
+  --color-accent: #c0481e;
+
+  --text-hero: clamp(4.5rem, 14vw, 11rem);
+  --text-display: clamp(2.5rem, 6vw, 5rem);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(26, 24, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 24, 22, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle grain - lighter hand on light bg */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+
+[id] { scroll-margin-top: 88px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* ── Page transition (View Transitions API) ──────── */
+@keyframes vt-wipe-out {
+  from { clip-path: inset(0 0 0 0); }
+  to   { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes vt-wipe-in {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+::view-transition-old(root) {
+  animation: 520ms cubic-bezier(0.87, 0, 0.13, 1) both vt-wipe-out;
+}
+
+::view-transition-new(root) {
+  animation: 520ms cubic-bezier(0.87, 0, 0.13, 1) both vt-wipe-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* ── Work / case study theme ─────────────────────── */
+[data-work] {
+  --nav-bg-scrolled: rgba(20, 18, 16, 0.92);
+  --color-bg: #141210;
+  --color-surface: #1f1d1a;
+  --color-border: #383330;
+  --color-text: #f5f1ea;
+  --color-muted: #a89e92;
+  --color-accent: #c0481e;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* ── Showroom dark theme ──────────────────────────── */
+[data-showroom] {
+  --nav-bg-scrolled: rgba(14, 13, 12, 0.92);
+  --color-bg: #0e0d0c;
+  --color-surface: #181614;
+  --color-border: #2c2825;
+  --color-text: #f0ebe1;
+  --color-muted: #7a7063;
+  --color-accent: #c0481e;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(240, 235, 225, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 235, 225, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--color-text);
+  min-height: 100vh;
+}

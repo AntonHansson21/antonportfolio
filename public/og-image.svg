@@ -1,0 +1,7 @@
+<!-- OG image placeholder - replace with a proper 1200x630 PNG before launch -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0c0c0c"/>
+  <text x="80" y="280" font-family="sans-serif" font-size="96" font-weight="700" fill="#f0ede8">Anton</text>
+  <text x="80" y="400" font-family="sans-serif" font-size="96" font-weight="700" fill="#c8ff1a">Hansson</text>
+  <text x="82" y="480" font-family="sans-serif" font-size="28" fill="#5c5c5c">Digital Experience Manager</text>
+</svg>
